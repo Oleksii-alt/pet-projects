@@ -44,74 +44,74 @@ cataloge.forEach(perfume =>{
     productList.innerHTML += card;
 });
 
-// const buttons = document.querySelectorAll('.buy-btn');
+const buttons = document.querySelectorAll('.buy-btn');
 
 
-// buttons.forEach(button =>{
-//     button.addEventListener('click',(event)=>{
+buttons.forEach(button =>{
+    button.addEventListener('click',(event)=>{
         
-//         const productBrand = event.target.dataset.brand;
-//         const productName = event.target.dataset.name;
+        const productBrand = event.target.dataset.brand;
+        const productName = event.target.dataset.name;
         
-//         const selectedParume = cataloge.find(item => item.name === productName);
+        const selectedParume = cataloge.find(item => item.name === productName);
         
-//         if (selectedParume.amount > 0 ){
+        if (selectedParume.amount > 0 ){
 
-//             alert("Товар додано до корзини "+ productBrand +" " + productName);
-//             selectedParume.amount--;
-//             selectedParume.inCart++;
-//             const amountSpan = document.getElementById("amount-" + productName);
-//             amountSpan.innerText = selectedParume.amount;
+            alert("Товар додано до корзини "+ productBrand +" " + productName);
+            selectedParume.amount--;
+            selectedParume.inCart++;
+            const amountSpan = document.getElementById("amount-" + productName);
+            amountSpan.innerText = selectedParume.amount;
 
-//             if (selectedParume.amount === 0){
-//                 event.target.disabled = true;
-//                 event.target.innerText = 'Немая в наявності';
-//             }else{
+            if (selectedParume.amount === 0){
+                event.target.disabled = true;
+                event.target.innerText = 'Немая в наявності';
+            }else{
                 
-//             }
-//             const sumProducts = document.getElementById(`total-price`)
-//             sumOfProducts += selectedParume.price;
-//             sumProducts.innerText = sumOfProducts;
+            }
+            const sumProducts = document.getElementById(`total-price`)
+            sumOfProducts += selectedParume.price;
+            sumProducts.innerText = sumOfProducts;
             
-//         }
-//         else{
+        }
+        else{
             
-//             alert("Це був останій товар з данн      ої категорі , спробуйте інші!")
-//             event.preventDefault();
+            alert("Це був останій товар з данн      ої категорі , спробуйте інші!")
+            event.preventDefault();
             
-//         }
-//     });
-// });
+        }
+    });
+});
 
-// const butDel = document.getElementById(`buttonDelet`)
+const butDel = document.getElementById(`buttonDelet`)
 
-// butDel.addEventListener('click',(event)=>{
-//     const deletedvalue = document.getElementById(`total-price`)
-//     let result = confirm("вивпевнені що хочете очистити корзину? ");
-//     if (result == true){
-//         alert('Корзина очищена');
-//         sumOfProducts=0;
-//         deletedvalue.innerText = sumOfProducts;
-//         cataloge.forEach(item =>{
-//             item.amount = item.amount+item.inCart;
-//             item.inCart = 0;
-//             document.getElementById("amount-" + item.name).innerText =item.amount ;
+butDel.addEventListener('click',(event)=>{
+    const deletedvalue = document.getElementById(`total-price`)
+    let result = confirm("вивпевнені що хочете очистити корзину? ");
+    if (result == true){
+        alert('Корзина очищена');
+        sumOfProducts=0;
+        deletedvalue.innerText = sumOfProducts;
+        cataloge.forEach(item =>{
+            item.amount = item.amount+item.inCart;
+            item.inCart = 0;
+            document.getElementById("amount-" + item.name).innerText =item.amount ;
 
            
 
-//         }); 
-//         buttons.forEach(buttonn=>{
+        }); 
+        buttons.forEach(buttonn=>{
 
-//             buttonn.disabled = false;
-//             buttonn.innerText = 'Додати в кошик';
-//         });
-//     }else{
-//         alert('Дію скасовано')
+            buttonn.disabled = false;
+            buttonn.innerText = 'Додати в кошик';
+        });
+    }else{
+        alert('Дію скасовано')
         
-//     }
+    }
     
     
-// });
+});
 
 
 
